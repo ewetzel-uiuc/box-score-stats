@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Box Score Stats</title>
-    <script type="module" crossorigin src="./assets/index-DFZoYonv.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CBhNfJsp.css">
+    <script type="module" crossorigin src="./assets/index-BIiSnM8r.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-657rhvCY.css">
   </head>
   <body>
     <div class="app">
@@ -50,23 +50,39 @@
         <!-- Opened from the + in the sidebar's import pop-up. -->
         <input id="csv-input" type="file" accept=".csv,text/csv" hidden />
         <div id="import-status" role="status"></div>
+        <!-- Shown on every page once storage is 85% full. -->
+        <div id="storage-warning" class="storage-warning" role="alert" hidden>
+          <span id="storage-warning-text"></span>
+          <button id="storage-warning-link" type="button" class="link-button">See League Settings → Storage</button>
+        </div>
 
         <section id="overview-view">
-          <h2 class="page-title">League Overview</h2>
-          <div class="season-picker" data-season-picker="overview"></div>
+          <div class="page-band">
+            <p class="band-league"></p>
+            <h2 class="page-title">League Overview</h2>
+            <div class="season-picker" data-season-picker="overview"></div>
+          </div>
           <h3>Standings</h3>
           <div id="standings-table"></div>
         </section>
 
         <section id="stats-view" hidden>
-          <div class="section-heading">
-            <h2 class="page-title">League Stats</h2>
-            <p id="game-count"></p>
+          <div class="page-band">
+            <p class="band-league"></p>
+            <div class="section-heading">
+              <h2 class="page-title">League Stats</h2>
+              <p id="game-count"></p>
+            </div>
+            <div class="season-picker" data-season-picker="stats"></div>
           </div>
-          <div class="season-picker" data-season-picker="stats"></div>
-          <div class="tabs scope-tabs" data-scope-tabs role="tablist" aria-label="League or team"></div>
+          <div class="tabs subject-tabs" role="tablist" aria-label="Players or teams">
+            <button type="button" role="tab" data-subject="players">Players</button>
+            <button type="button" role="tab" data-subject="teams">Teams</button>
+          </div>
+          <div id="stats-scope-tabs" class="tabs scope-tabs" data-scope-tabs role="tablist" aria-label="League or team"></div>
           <p id="stats-empty" class="empty" hidden></p>
           <div id="stats-lists">
+            <div class="panel">
             <div class="list-heading">
               <h3>Hitting</h3>
               <div class="tabs subtabs" role="tablist" aria-label="Hitting stat detail">
@@ -75,6 +91,8 @@
               </div>
             </div>
             <div id="hitting-table" class="table-scroll"></div>
+            </div>
+            <div class="panel">
             <div class="list-heading">
               <h3>Pitching</h3>
               <div class="tabs subtabs" role="tablist" aria-label="Pitching stat detail">
@@ -83,14 +101,18 @@
               </div>
             </div>
             <div id="pitching-table" class="table-scroll"></div>
+            </div>
           </div>
           <button id="export-csv" type="button" class="export-button" hidden>Export season totals (.csv)</button>
           <button id="clear-data" type="button" class="danger" hidden>Delete all imported games</button>
         </section>
 
         <section id="games-view" hidden>
-          <h2 class="page-title">League Game Logs</h2>
-          <div class="season-picker" data-season-picker="games"></div>
+          <div class="page-band">
+            <p class="band-league"></p>
+            <h2 class="page-title">League Game Logs</h2>
+            <div class="season-picker" data-season-picker="games"></div>
+          </div>
           <div class="tabs scope-tabs" data-scope-tabs role="tablist" aria-label="League or team"></div>
           <p class="hint">Newest first. Click a game to see its box score and player stats.</p>
           <div id="game-list" class="game-list"></div>
@@ -125,8 +147,42 @@
           <div id="team-recent-games" class="game-list"></div>
         </section>
 
+        <!-- One player's page, opened by clicking a player's name in a stats table. -->
+        <section id="player-view" hidden>
+          <div class="page-band">
+            <p class="band-league"></p>
+            <h2 id="player-title" class="page-title"></h2>
+            <p id="player-team" class="band-subtitle"></p>
+          </div>
+          <div class="tabs player-tabs" role="tablist" aria-label="Player page">
+            <button type="button" role="tab" data-player-tab="stats">Stats</button>
+            <button type="button" role="tab" data-player-tab="log">Game log</button>
+          </div>
+          <div id="player-stats-tab">
+            <div class="panel">
+              <h3>Last 5 games</h3>
+              <div id="player-recent" class="table-scroll"></div>
+              <button id="player-full-log" type="button" class="link-button panel-link">Full game log →</button>
+            </div>
+            <div id="player-stat-blocks"></div>
+          </div>
+          <div id="player-log-tab" hidden></div>
+        </section>
+
         <section id="settings-view" hidden>
-          <h2 class="page-title">League Settings</h2>
+          <div class="page-band">
+            <p class="band-league"></p>
+            <h2 class="page-title">League Settings</h2>
+          </div>
+
+          <div id="storage-box" class="settings-box">
+            <h3>Storage</h3>
+            <div id="storage-bar" class="storage-bar" role="meter" aria-label="Storage used" aria-valuemin="0" aria-valuemax="100">
+              <div class="storage-fill"></div>
+            </div>
+            <p id="storage-usage" class="storage-usage"></p>
+            <p class="hint">Counts every league saved in this browser. Browsers give each site about 5 MB; the exact amount varies by browser.</p>
+          </div>
 
           <div class="settings-box">
             <h3>General</h3>
