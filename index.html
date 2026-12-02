@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Box Score Stats</title>
-    <script type="module" crossorigin src="./assets/index-BIiSnM8r.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-657rhvCY.css">
+    <script type="module" crossorigin src="./assets/index-BYG5CuC9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CzPKQagw.css">
   </head>
   <body>
     <div class="app">
@@ -167,6 +167,20 @@
             <div id="player-stat-blocks"></div>
           </div>
           <div id="player-log-tab" hidden></div>
+        </section>
+
+        <!-- One game's page (its box score), opened by clicking a game card or a date in a game log. -->
+        <section id="game-view" hidden>
+          <div class="page-band">
+            <p class="band-league"></p>
+            <h2 id="game-title" class="page-title"></h2>
+            <p id="game-info" class="band-subtitle"></p>
+          </div>
+          <div id="game-box-score" class="panel"></div>
+          <div class="choice-buttons">
+            <button id="change-game-season" type="button">Change season</button>
+            <button id="delete-game" type="button" class="danger">Delete game</button>
+          </div>
         </section>
 
         <section id="settings-view" hidden>
