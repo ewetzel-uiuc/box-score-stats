@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Box Score Stats</title>
-    <script type="module" crossorigin src="./assets/index-BYG5CuC9.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CzPKQagw.css">
+    <script type="module" crossorigin src="./assets/index-C6O6jIGW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BX7pnkhZ.css">
   </head>
   <body>
     <div class="app">
@@ -61,6 +61,14 @@
             <p class="band-league"></p>
             <h2 class="page-title">League Overview</h2>
             <div class="season-picker" data-season-picker="overview"></div>
+          </div>
+          <!-- The shown season's newest games; each opens its game page. Hidden until the season has a game. -->
+          <div id="recent-games" class="recent-games" hidden>
+            <div class="list-heading">
+              <h3>Recent games</h3>
+              <button id="recent-games-all" type="button" class="link-button">See all games →</button>
+            </div>
+            <div id="recent-games-tiles" class="recent-games-tiles"></div>
           </div>
           <h3>Standings</h3>
           <div id="standings-table"></div>
